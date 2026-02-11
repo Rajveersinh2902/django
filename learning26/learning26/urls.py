@@ -17,6 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from . import views
+from django.urls import include
 #from views import test
 
 #localhost:8000/test/
@@ -26,7 +27,17 @@ urlpatterns =[path('admin/', admin.site.urls),
     path("contact/",views.contactUs),
     path("",views.home),
     path("",views.home),
+    path("movies/", views.movies),
+    path("shows/", views.shows),
+    path("news/", views.news),
+
+
     #http://127.0.0.1/:8000/recap
     path("recap/",views.recap),
-    path("recipe/",views.recipe)]    
+    path("recipe/",views.recipe),
+    path("team/",views.team),
     
+    #app level url config
+    path("student/",include("student.urls")),
+
+]    
