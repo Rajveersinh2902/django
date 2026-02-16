@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Filtered Employees</title>
+</head>
+<body>
+
+<a href="{% url 'createemployeewithform' %}">Create Employee</a> |
+<a href="{% url 'filteremployee' %}">Refresh Filter</a> |
+<a href="{% url 'employeelist' %}">Back to Employee List</a>
+
+<br><br>
+
+<!-- Sorting Links -->
+<b>Sort by Age:</b>
+<a href="{% url 'sortemployees' 1 %}">ASC</a> |
+<a href="{% url 'sortemployees' 2 %}">DESC</a>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Salary</th>
+        <th>Join Date</th>
+        <th>Post</th>
+        <th>Actions</th>   <!-- ✅ Added -->
+    </tr>
+
+    {% for emp in employees %}
+    <tr>
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.age }}</td>
+        <td>{{ emp.salary }}</td>
+        <td>{{ emp.join_date }}</td>
+        <td>{{ emp.post }}</td>
+        <td>
+            <a href="{% url 'deleteemployee' emp.id %}">DELETE</a>   <!-- ✅ Correct place -->
+            <a href="{% url 'updateemployee' emp.id %}">Update</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7" style="text-align:center;">No employees found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

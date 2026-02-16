@@ -39,5 +39,6 @@ urlpatterns =[path('admin/', admin.site.urls),
     
     #app level url config
     path("student/",include("student.urls")),
-
+    path("employee/",include("employee.urls")),
+    path('services/', include('services.urls')),
 ]    
