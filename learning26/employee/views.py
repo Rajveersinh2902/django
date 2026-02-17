@@ -64,14 +64,18 @@ def createEmployee(requeat):
 
 def createEmployeeWithForm(request):
     print(request.method)
+
     if request.method == "POST":
         form = EmployeeForm(request.POST)
-        form.save()
-        #return HttpResponse("Employee Created...")
-        return redirect("employeelist")
+
+        if form.is_valid():          # ✅ VALIDATION REQUIRED
+            form.save()
+            return redirect("employeelist")
     else:
         form = EmployeeForm()
-        return render(request, 'employee/createEmployeeForm.html', {"form": form})
+
+    return render(request, 'employee/createEmployeeForm.html', {"form": form})
+
     
 
 def createCourse(request):

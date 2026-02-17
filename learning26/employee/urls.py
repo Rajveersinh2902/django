@@ -13,5 +13,6 @@ urlpatterns = [
     path("filteremployee/", views.filterEmployee, name="filteremployee"),
     path("sortemployees/<int:id>/", views.sortemployees, name="sortemployees"),
     path("updateemployee/<int:id>/", views.updateEmployee, name="updateemployee"),
+    
 
 ]

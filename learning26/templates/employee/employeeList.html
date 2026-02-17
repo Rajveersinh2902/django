@@ -1,21 +1,18 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Filtered Employees</title>
-</head>
-<body>
+{% extends 'base.html' %}
+{% block content %}
+<div>
 
-<a href="{% url 'createemployeewithform' %}">Create Employee</a> |
-<a href="{% url 'filteremployee' %}">Refresh Filter</a> |
-<a href="{% url 'employeelist' %}">Back to Employee List</a>
-
+    <a href="{% url 'createemployeewithform' %}">Create Employee</a>
+    <a href="{% url 'filteremployee' %}">Refresh Filter</a>
+    <a href="{% url 'employeelist' %}">Back to Employee List</a>
+</div>
 <br><br>
 
-<!-- Sorting Links -->
 <b>Sort by Age:</b>
-<a href="{% url 'sortemployees' 1 %}">ASC</a> |
+<div>
+<a href="{% url 'sortemployees' 1 %}">ASC</a> 
 <a href="{% url 'sortemployees' 2 %}">DESC</a>
-
+</div>
 <table border="1" cellpadding="10">
     <tr>
         <th>ID</th>
@@ -24,7 +21,7 @@
         <th>Salary</th>
         <th>Join Date</th>
         <th>Post</th>
-        <th>Actions</th>   <!-- ✅ Added -->
+        <th>Actions</th>
     </tr>
 
     {% for emp in employees %}
@@ -36,16 +33,17 @@
         <td>{{ emp.join_date }}</td>
         <td>{{ emp.post }}</td>
         <td>
-            <a href="{% url 'deleteemployee' emp.id %}">DELETE</a>   <!-- ✅ Correct place -->
+            <a href="{% url 'deleteemployee' emp.id %}">DELETE</a>
             <a href="{% url 'updateemployee' emp.id %}">Update</a>
         </td>
     </tr>
+
     {% empty %}
     <tr>
         <td colspan="7" style="text-align:center;">No employees found</td>
     </tr>
     {% endfor %}
+
 </table>
 
-</body>
-</html>
+{% endblock %}
