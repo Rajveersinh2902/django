@@ -79,17 +79,14 @@ class Service(models.Model):
     serviceDescription = models.TextField()
     discount = models.IntegerField(null=True, blank=True)
     serviceStatus = models.BooleanField(default=True)
-    category = models.ForeignKey(
-        Category,
-        on_delete=models.CASCADE,
-        related_name="services",
-        null=True,
-        blank=True,
-    )
+    category = models.ForeignKey(Category,on_delete=models.CASCADE)
+
 
     class Meta:
         db_table = "service"
 
     def __str__(self):
         return self.serviceName
+    
+
 
